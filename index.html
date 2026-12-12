@@ -24,8 +24,11 @@
     html,body{height:100%;margin:0;font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:#fff}
     .wrap{max-width:900px;margin:0 auto;padding:1rem}
     /* stage contém a imagem do convite e os hotspots posicionados sobre ela */
-    .stage{position:relative;display:flex;align-items:center;justify-content:center;height:100vh}
-    .stage img{max-width:100%;height:auto;cursor:pointer;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,0.08);display:block}
+    .stage{display:flex;align-items:center;justify-content:center;min-height:100vh}
+    /* frame tem exatamente o tamanho da imagem: os hotspots são posicionados em % da própria imagem,
+       então ficam no lugar certo em qualquer tamanho de tela (celular, tablet, computador) */
+    .frame{position:relative;width:100%;max-width:1080px}
+    .stage img{width:100%;height:auto;cursor:pointer;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,0.08);display:block}
 
     /* hotspots (links invisíveis sobre os ícones) */
     .hotspot{position:absolute;display:block;background:transparent;border-radius:8px}
@@ -40,8 +43,8 @@
     /* Ajuste de posição e tamanho via CSS custom properties (fácil de editar):
        --x: posição horizontal (percent)
        --y: posição vertical (percent)
-       --w: largura do hotspot (percent relativo ao contêiner)
-       --h: altura do hotspot (percent relativo ao contêiner)
+       --w: largura do hotspot (percent relativo à imagem)
+       --h: altura do hotspot (percent relativo à imagem)
     */
     .hotspot{left:var(--x,50%);top:var(--y,60%);width:var(--w,12%);height:var(--h,10%);transform:translate(-50%,-50%)}
 
@@ -55,13 +58,15 @@
   <div class="wrap">
     <!-- Área principal: inicia mostrando a capa (convite1.png). Hotspots ficam posicionados sobre a imagem do convite interno. -->
     <div class="stage" id="stage">
+     <div class="frame">
       <img id="mainImg" src="convite1.png" alt="Capa - Clique para abrir o convite">
 
       <!-- Hotspots invisíveis. Ajuste os valores de --x/--y/--w/--h se precisar alinhar melhor. -->
       <!-- Exemplo de posições (valores percentuais aproximados). Se precisar eu ajusto com precisão. -->
-      <a id="hs-location" class="hotspot" href="https://maps.app.goo.gl/M2qk9ErcDQqnH5HV8" target="_blank" rel="noopener" aria-label="Local da cerimônia" title="Local da cerimônia" style="--x:24%; --y:73%; --w:16%; --h:7%"></a>
-      <a id="hs-info" class="hotspot" href="http://sites.icasei.com.br/luizaelucas2027" target="_blank" rel="noopener" aria-label="Mais informações" title="Mais informações" style="--x:52%; --y:73%; --w:16%; --h:7%"></a>
-      <a id="hs-rsvp" class="hotspot" href="https://sites.icasei.com.br/luizaelucas2027/pages/37816265" target="_blank" rel="noopener" aria-label="Confirmar presença" title="Confirmar presença" style="--x:81%; --y:73%; --w:16%; --h:7%"></a>
+      <a id="hs-location" class="hotspot" href="https://maps.app.goo.gl/M2qk9ErcDQqnH5HV8" target="_blank" rel="noopener" aria-label="Local da cerimônia" title="Local da cerimônia" style="--x:20.8%; --y:68.5%; --w:24%; --h:12%"></a>
+      <a id="hs-info" class="hotspot" href="http://sites.icasei.com.br/luizaelucas2027" target="_blank" rel="noopener" aria-label="Mais informações" title="Mais informações" style="--x:51.4%; --y:68.5%; --w:24%; --h:12%"></a>
+      <a id="hs-rsvp" class="hotspot" href="https://sites.icasei.com.br/luizaelucas2027/pages/37816265" target="_blank" rel="noopener" aria-label="Confirmar presença" title="Confirmar presença" style="--x:79.6%; --y:68.5%; --w:24%; --h:12%"></a>
+     </div>
     </div>
   </div>
 
